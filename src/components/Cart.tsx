@@ -67,7 +67,6 @@ const Cart = () => {
       >
         {cart && cart.products.length > 0 ? (
           <Flex vertical gap={16}>
-            {/* Список товаров */}
             <Flex vertical gap={8}>
               {cart.products.map((product) => (
                 <Flex
@@ -81,6 +80,11 @@ const Cart = () => {
                     background: "#fafafa",
                   }}
                 >
+                  <img
+                    src={product.thumbnail}
+                    alt=""
+                    style={{ width: "60px", height: "60px" }}
+                  />
                   <Flex vertical style={{ flex: 1 }}>
                     <Text strong>{product.title}</Text>
                     <Text type="secondary">
@@ -97,7 +101,6 @@ const Cart = () => {
               ))}
             </Flex>
 
-            {/* Итоговая сумма */}
             <Divider />
             <Flex justify="space-between" align="center">
               <Text strong>Итого:</Text>
@@ -105,8 +108,6 @@ const Cart = () => {
                 ${totalAmount.toFixed(2)}
               </Text>
             </Flex>
-
-            {/* Кнопка очистки корзины */}
             <Button
               type="link"
               danger

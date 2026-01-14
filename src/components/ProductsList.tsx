@@ -1,7 +1,7 @@
 import { useGetProductsQuery } from "../store/products.api";
 import styles from "../CSS/ProductsList.module.css";
 
-import { Button, Card } from "antd";
+import { Button, Card, Flex, Typography } from "antd";
 import { useAppDispatch } from "../hooks/redux.hook";
 import { addToCart } from "../store/cartSlice";
 
@@ -43,11 +43,38 @@ const ProductList = () => {
           >
             <Meta
               title={product.title}
-              description={product.description.substring(0, 100) + "..."}
+              description={
+                <Flex
+                  vertical
+                  gap={6}
+                  justify="space-between"
+                  style={{ minHeight: "120px" }}
+                >
+                  <Typography.Paragraph
+                    style={{
+                      marginBottom: "16px",
+                      flex: 1,
+                    }}
+                    ellipsis={{ rows: 3 }}
+                  >
+                    {product.description}
+                  </Typography.Paragraph>
+                  <Typography.Text
+                    style={{ fontWeight: "bold", color: "#5fa35f" }}
+                  >
+                    {product.price}$
+                  </Typography.Text>
+
+                  <Button
+                    onClick={() => dispatch(addToCart(product))}
+                    type="primary"
+                    style={{ width: "100%", marginTop: "10px" }}
+                  >
+                    Добавить в корзину
+                  </Button>
+                </Flex>
+              }
             />
-            <Button onClick={() => dispatch(addToCart(product))}>
-              Добавить в корзину
-            </Button>
           </Card>
         ))}
       </div>
